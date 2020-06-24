@@ -18,16 +18,21 @@ firebase init emulators
 Get your a Service Accounts credential
 # store this securely on your local
 
-export GOOGLE_APPLICATION_CREDENTIALS="path/to/key.json"
-# to set the environmental variable to this location on your local; be mindful of syntax in Linux, Windows, iOS
+export GOOGLE_APPLICATION_CREDENTIALS=<insert your path>
+# to set the environmental variable to this location on your local
+# be mindful of syntax in Linux, Windows, iOS
 
-firebase emulators:start --only functions
+firebase run serve
+# allows you to create an integration testing when web app changed to send calls to an emulator
+
+firebase run shell
+# allows you to manually interact by CLI
 ```
 
 Deploy functions to firebase with pre-set with Firebase config
 ```
-firebase functions:config:set service_account.private_key=<insert private_key from Service Account>
-firebase functions:config:set service_account.project_id=<insert project_id from Service Account>
-firebase functions:config:set service_account.client_email=<insert client_email from Service Account>
-firebase functions:config:set options.database_url=<insert databaseURL from Service Account>
-firebase functions:config:set options.storage_bucket=<insert storageBucket>
+export FIREBASE_CONFIG=<insert your path>
+
+printenv (in Linux)
+# to check environmental variables available at deployment time
+```
